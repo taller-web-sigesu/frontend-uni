@@ -30,5 +30,10 @@ export default defineConfig({
     css: false,
     // Los recorridos de Playwright (e2e/) no corren con Vitest.
     include: ['src/**/*.test.{js,jsx}'],
+    // 46 archivos jsdom en paralelo saturan equipos modestos y agotan el timeout
+    // por defecto de 5 s. Con 2 workers y 15 s la suite completa es reproducible.
+    maxWorkers: 2,
+    testTimeout: 15000,
+    hookTimeout: 15000,
   },
 });
